@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAW / STREETWEAR 3D DEMO</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Space+Grotesk:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+    .display-font { font-family: 'Space Grotesk', sans-serif; }
+    
+    /* Neon Glow & 3D Hover Effects */
+    .glow-btn-lime {
+      box-shadow: 0 0 15px rgba(163, 230, 53, 0.3);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glow-btn-lime:hover {
+      box-shadow: 0 0 30px rgba(163, 230, 53, 0.8);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .glow-btn-cyan {
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+      transition: all 0.3s ease;
+    }
+    .glow-btn-cyan:hover {
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.9);
+      transform: translateY(-3px);
+    }
+
+    /* Floating Bar Pulse Animation */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(163, 230, 53, 0.2); }
+      50% { box-shadow: 0 0 30px rgba(163, 230, 53, 0.6); }
+    }
+    .floating-glass-bar {
+      animation: pulse-glow 3s infinite;
+    }
+  </style>
+</head>
+<body class="bg-black text-white antialiased overflow-x-hidden selection:bg-lime-400 selection:text-black">
+
+  <!-- Floating Sticky Bottom CTA Bar (Screen Par Fixed Glow Hoga) -->
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md">
+    <div class="floating-glass-bar bg-zinc-950/80 backdrop-blur-xl border border-lime-400/40 rounded-full px-5 py-3 flex items-center justify-between shadow-2xl">
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-lime-500"></span>
+        </span>
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Drop 01 Live Now</span>
+      </div>
+      <a href="https://wa.me/919999999999?text=Hi%20RAW%20Studios,%20I%20want%20to%20order" class="glow-btn-lime bg-lime-400 text-black px-5 py-2 rounded-full font-black text-xs uppercase tracking-wider flex items-center gap-2">
+        <span>⚡ Quick Order</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-8 py-5 border-b border-zinc-900 sticky top-0 bg-black/80 backdrop-blur-md z-40">
+    <div class="display-font text-2xl font-black tracking-widest text-white">RAW<span class="text-lime-400">STUDIOS.</span></div>
+    <div class="space-x-8 hidden md:block text-xs font-bold uppercase tracking-widest text-zinc-400">
+      <a href="#drop" class="hover:text-lime-400 transition">Latest Drop</a>
+      <a href="#catalog" class="hover:text-lime-400 transition">Collection</a>
+    </div>
+    <a href="#catalog" class="glow-btn-cyan border border-cyan-400 text-cyan-400 px-5 py-2 rounded-lg font-bold text-xs uppercase tracking-wider">
+      View Catalog
+    </a>
+  </nav>
+
+  <!-- Hero Section with Spline 3D Embed -->
+  <section class="min-h-[90vh] flex flex-col md:flex-row items-center justify-between px-6 md:px-16 relative overflow-hidden">
+    
+    <!-- Left Content (Text Reveal) -->
+    <div class="md:w-1/2 z-10 py-12 text-center md:text-left" data-aos="fade-right" data-aos-duration="1000">
+      <span class="inline-block text-lime-400 text-xs font-black uppercase tracking-[0.3em] mb-4 border border-lime-400/30 px-3 py-1.5 bg-lime-400/10 rounded-full">
+        Cyber-Streetwear 2026
+      </span>
+      <h1 class="display-font text-5xl md:text-7xl font-black uppercase tracking-tight leading-none mb-6">
+        NEXT-GEN <br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-emerald-400 to-cyan-400">
+          HEAVYWEIGHT
+        </span> FIT
+      </h1>
+      <p class="text-zinc-400 max-w-md text-sm md:text-base mb-8">
+        280 GSM Acid Wash Cotton. 3D Puff Prints. Designed for modern streetwear movement.
+      </p>
+      
+      <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+        <a href="#catalog" class="glow-btn-lime bg-lime-400 text-black px-8 py-3.5 rounded-lg font-black text-sm uppercase tracking-wider">
+          Shop Heavy Tees
+        </a>
+      </div>
+    </div>
+
+    <!-- Right 3D Interactive Viewer (Spline Cloud Viewer Embed) -->
+    <div class="md:w-1/2 h-[450px] w-full relative" data-aos="zoom-in" data-aos-duration="1200">
+      <!-- Embedded 3D Canvas Scene -->
+      <iframe src="https://my.spline.design/3dtextblue-ed5f52445c7ad59a9baeeea4eb9eb322/" frameborder="0" width="100%" height="100%" class="rounded-2xl pointer-events-auto"></iframe>
+    </div>
+  </section>
+
+  <!-- Product Catalog (Scroll Triggered Cards) -->
+  <section id="catalog" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+      <div>
+        <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest">Limited Inventory</span>
+        <h2 class="display-font text-4xl font-black uppercase tracking-wide text-zinc-100">THE DROP CATALOG</h2>
+      </div>
+      <p class="text-zinc-500 text-sm max-w-xs mt-2 md:mt-0">Every product is crafted with limited runs. Once sold out, never reproduced.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      
+      <!-- Card 1 -->
+      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 hover:border-lime-400/50 transition duration-500 group" data-aos="fade-up" data-aos-delay="100">
+        <div class="relative overflow-hidden rounded-xl mb-5 aspect-[4/5] bg-zinc-900">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80" alt="Tee" class="object-cover w-full h-full group-hover:scale-110 transition duration-700">
+          <span class="absolute top-3 left-3 bg-lime-400 text-black font-black text-[10px] px-2.5 py-1 uppercase tracking-widest rounded">HOT</span>
+        </div>
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="display-font font-bold text-xl text-white uppercase">VINTAGE BLACK TEE</h3>
+          <span class="text-lime-400 font-black text-lg">₹1,299</span>
+        </div>
+        <p class="text-xs text-zinc-500 mb-6">240 GSM • High-Density Print • Drop Shoulder</p>
+        
+        <a href="https://wa.me/919999999999?text=I%20want%20to%20order%20Vintage%20Black%20Tee" class="glow-btn-lime block text-center w-full bg-lime-400 text-black font-black text-xs py-3.5 rounded-lg uppercase tracking-wider">
+          Order Now
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 hover:border-cyan-400/50 transition duration-500 group" data-aos="fade-up" data-aos-delay="200">
+        <div class="relative overflow-hidden rounded-xl mb-5 aspect-[4/5] bg-zinc-900">
+          <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80" alt="Tee" class="object-cover w-full h-full group-hover:scale-110 transition duration-700">
+        </div>
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="display-font font-bold text-xl text-white uppercase">ACID WASH GREY</h3>
+          <span class="text-cyan-400 font-black text-lg">₹1,499</span>
+        </div>
+        <p class="text-xs text-zinc-500 mb-6">280 GSM • Heavy Distressed • Oversized</p>
+        
+        <a href="https://wa.me/919999999999?text=I%20want%20to%20order%20Acid%20Wash%20Grey" class="glow-btn-cyan block text-center w-full bg-cyan-400 text-black font-black text-xs py-3.5 rounded-lg uppercase tracking-wider">
+          Order Now
+        </a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 hover:border-lime-400/50 transition duration-500 group" data-aos="fade-up" data-aos-delay="300">
+        <div class="relative overflow-hidden rounded-xl mb-5 aspect-[4/5] bg-zinc-900">
+          <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80" alt="Hoodie" class="object-cover w-full h-full group-hover:scale-110 transition duration-700">
+        </div>
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="display-font font-bold text-xl text-white uppercase">CYBER HOODIE</h3>
+          <span class="text-lime-400 font-black text-lg">₹2,199</span>
+        </div>
+        <p class="text-xs text-zinc-500 mb-6">380 GSM • Thermal Fleece • Relaxed Fit</p>
+        
+        <a href="https://wa.me/919999999999?text=I%20want%20to%20order%20Cyber%20Hoodie" class="glow-btn-lime block text-center w-full bg-lime-400 text-black font-black text-xs py-3.5 rounded-lg uppercase tracking-wider">
+          Order Now
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AOS Animation Script Setup -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize Scroll Animations
+    AOS.init({
+      once: true, // Animation ek hi baar run ho scroll karne par
+      offset: 100,
+      duration: 800
+    });
+  </script>
+</body>
+</html>
+
